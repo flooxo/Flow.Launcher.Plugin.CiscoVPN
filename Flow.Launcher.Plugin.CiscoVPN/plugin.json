@@ -1,0 +1,12 @@
+{
+  "ID": "b62e0f9d47c84a1395d1e8a3706c5f2b",
+  "ActionKeyword": "cisco",
+  "Name": "Cisco VPN",
+  "Description": "Connect or disconnect Cisco AnyConnect / Secure Client",
+  "Author": "flooxo",
+  "Version": "1.1.0",
+  "Language": "csharp",
+  "Website": "https://github.com/flooxo/Flow.Launcher.Plugin.CiscoVPN",
+  "ExecuteFileName": "Flow.Launcher.Plugin.CiscoVPN.dll",
+  "IcoPath": "Images\\cisco.png"
+}

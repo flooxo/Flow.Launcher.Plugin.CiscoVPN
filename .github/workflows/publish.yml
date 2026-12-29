@@ -1,0 +1,35 @@
+name: Publish Release
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ master ]
+    paths-ignore:
+      - .github/workflows/*
+
+jobs:
+  publish:
+    runs-on: windows-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+      - name: Get version
+        id: version
+        uses: notiz-dev/github-action-json-property@release
+        with:
+          path: 'Flow.Launcher.Plugin.CiscoVPN/plugin.json'
+          prop_path: 'Version'
+      - name: Build
+        run: |
+          dotnet publish 'Flow.Launcher.Plugin.CiscoVPN/Flow.Launcher.Plugin.CiscoVPN.csproj' -c Release -o "CiscoVPN"
+          7z a -tzip "Flow.Launcher.Plugin.CiscoVPN.zip" "./CiscoVPN/*"
+      - name: Publish
+        uses: softprops/action-gh-release@v2
+        with:
+          files: "Flow.Launcher.Plugin.CiscoVPN.zip"
+          tag_name: "v${{ steps.version.outputs.prop }}"
